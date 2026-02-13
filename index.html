@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For My Valentine ❤️</title>
+    <meta
+      name="description"
+      content="A little Valentine surprise made just for you."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <!-- Optional: EmailJS for sending real emails from the browser.
+         After you create an EmailJS account and get your keys,
+         this script tag lets the page call their API. -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  </head>
+  <body>
+    <div class="background-gradient"></div>
+    <div class="floating-hearts" aria-hidden="true">
+      <span>♥</span>
+      <span>♥</span>
+      <span>♥</span>
+      <span>♥</span>
+      <span>♥</span>
+      <span>♥</span>
+    </div>
+
+    <main class="card">
+      <section class="header">
+        <p class="for-text">For my</p>
+        <h1 class="name" id="valentine-name">Valentine</h1>
+      </section>
+
+      <section class="message">
+        <h2 class="script-title">Happy Valentine's Day ❤️</h2>
+        <p id="valentine-message">
+          Every moment with you feels special, and I made this little page just
+          to remind you how much you mean to me. Thank you for being you.
+        </p>
+      </section>
+
+      <section class="cta">
+        <button class="primary-btn" id="reveal-btn">Tap for a surprise</button>
+        <p class="hidden-note" id="hidden-note">
+          I don't need a special day to tell you this, but since you're here:
+          <span class="highlight">I’m really lucky to have you in my life.</span>
+        </p>
+      </section>
+
+      <section class="share" id="creator-section">
+        <h3>Create your secret proposal 💌</h3>
+        <p class="share-help">
+          This is your dashboard. Add your name and your crush’s name, choose
+          if you are a boy or girl, and generate a special link to send.
+        </p>
+        <form id="creator-form" class="share-form">
+          <div class="creator-row">
+            <input
+              type="text"
+              id="creator-name-input"
+              class="text-input"
+              placeholder="Your name"
+              autocomplete="off"
+              required
+            />
+            <input
+              type="text"
+              id="crush-name-input"
+              class="text-input"
+              placeholder="Crush's name"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <div class="gender-toggle" id="gender-toggle">
+            <button
+              type="button"
+              class="toggle-btn toggle-btn--active"
+              data-gender="boy"
+            >
+              I am a boy 👦
+            </button>
+            <button type="button" class="toggle-btn" data-gender="girl">
+              I am a girl 👧
+            </button>
+          </div>
+
+          <textarea
+            id="custom-message-input"
+            class="text-area"
+            placeholder="Optional: Add a cute custom message for them to read"
+            rows="2"
+          ></textarea>
+
+          <input
+            type="email"
+            id="creator-email-input"
+            class="text-input"
+            placeholder="Optional: Your email (to include in the link)"
+            autocomplete="email"
+          />
+
+          <div class="share-actions">
+            <button type="button" class="secondary-btn" id="generate-link-btn">
+              Generate proposal link
+            </button>
+            <button type="button" class="ghost-btn" id="copy-link-btn">
+              Copy link
+            </button>
+          </div>
+          <input
+            type="text"
+            id="share-link-output"
+            class="link-output"
+            readonly
+            placeholder="Your special link will appear here"
+          />
+          <p class="copy-status" id="copy-status"></p>
+        </form>
+      </section>
+
+      <section class="answer-section hidden" id="answer-section">
+        <div class="answer-header">
+          <p class="answer-label">Someone has a question for you…</p>
+          <h2 class="answer-title" id="answer-title">
+            Will you be my Valentine?
+          </h2>
+          <p class="answer-sub" id="answer-sub"></p>
+        </div>
+
+        <div class="question-flow" id="question-flow">
+          <div class="answer-photo-wrapper" id="answer-photo-wrapper">
+            <div class="answer-teddy">🧸</div>
+            <p class="answer-photo-caption">I like you so much</p>
+          </div>
+          <p class="question-progress" id="question-progress">
+            Question 1 of 5
+          </p>
+          <div class="question-card" id="question-card">
+            <span class="question-emoji" id="question-emoji">🎧</span>
+            <p class="question-text" id="question-text">
+              Can we have a playlist that’s just "our songs"?
+            </p>
+          </div>
+          <button
+            class="primary-btn question-next-btn"
+            id="question-next-btn"
+          >
+            Yes, next question →
+          </button>
+        </div>
+
+        <div class="song-input" id="song-input-wrapper">
+          <label class="song-label" for="song-input">
+            Add one song you want in “our” playlist 🎵
+          </label>
+          <input
+            type="text"
+            id="song-input"
+            class="text-input song-text-input"
+            placeholder="Write the song name or paste a song link"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="answer-buttons" id="answer-buttons">
+          <button class="primary-btn" id="yes-btn">Yes, of course 💕</button>
+          <button class="secondary-btn no-btn" id="no-btn">No 😅</button>
+        </div>
+
+        <div class="answer-result hidden" id="answer-result">
+          <p class="answer-result-main" id="answer-result-main"></p>
+          <p class="answer-result-sub" id="answer-result-sub"></p>
+          <button class="secondary-btn email-btn hidden" id="email-btn">
+            Send them a “Yes” email ✉️
+          </button>
+        </div>
+      </section>
+
+      <section class="results" id="results-section">
+        <h3>Your answers 💌</h3>
+        <p class="share-help">
+          When someone opens your link and says “Yes”, their answer will show
+          here on this browser.
+        </p>
+        <ul class="results-list" id="results-list"></ul>
+      </section>
+
+      <footer class="footer">
+        <p>
+          Made with <span class="heart">♥</span>
+          <span id="from-name-wrapper" class="from-wrapper"
+            >by <span id="from-name">someone who cares about you a lot</span></span
+          >
+        </p>
+      </footer>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+  </html>
+
+
